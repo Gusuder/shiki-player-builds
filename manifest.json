@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Shiki Player TS",
+  "version": "2.0.0",
+  "description": "Video player integration for Shikimori",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html"
+  },
+  "host_permissions": [
+    "*://*.shiki.one/*",
+    "*://*.shikimori.one/*",
+    "*://*.shikimori.me/*"
+  ],
+  "content_scripts": [
+    {
+      "js": [
+        "assets/content.ts-C7O_gstP.js"
+      ],
+      "matches": [
+        "*://shikimori.one/animes/*",
+        "*://shikimori.me/animes/*",
+        "*://shiki.one/animes/*"
+      ],
+      "run_at": "document_end"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "matches": [
+        "*://shiki.one/*",
+        "*://shikimori.me/*",
+        "*://shikimori.one/*"
+      ],
+      "resources": [
+        "assets/content.ts-C7O_gstP.js"
+      ],
+      "use_dynamic_url": false
+    }
+  ]
+}
